@@ -1,0 +1,53 @@
+# AI Author - Dependencies
+
+# Core LLM Integration
+openai>=1.0.0
+anthropic>=0.18.0
+tiktoken>=0.5.0
+
+# Knowledge Graph
+networkx>=3.2
+neo4j>=5.0.0  # Optional: for production-scale graph
+
+# Vector Embeddings & Semantic Search
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.4
+
+# Web Interface
+fastapi>=0.109.0
+uvicorn>=0.27.0
+jinja2>=3.1.0
+python-multipart>=0.0.6
+websockets>=12.0
+
+# Data Models & Validation
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Export & Document Generation
+weasyprint>=60.0  # PDF generation
+ebooklib>=0.18  # ePub generation
+markdown>=3.5.0
+python-docx>=1.0.0
+
+# State Management & Storage
+sqlalchemy>=2.0.0
+aiosqlite>=0.19.0
+
+# Async & Scheduling
+aiohttp>=3.9.0
+apscheduler>=3.10.0
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0
+rich>=13.0.0  # Console output formatting
+click>=8.1.0  # CLI interface
+loguru>=0.7.0  # Logging
+
+# Development
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+black>=24.0.0
+mypy>=1.8.0

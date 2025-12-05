@@ -1,0 +1,110 @@
+# AI Author Configuration
+
+# LLM Settings
+llm:
+  provider: "openai"  # openai, anthropic, or local
+  model: "gpt-4-turbo-preview"
+  temperature: 0.8
+  max_tokens: 4096
+  top_p: 0.95
+  
+  # Cost optimization
+  use_cheaper_model_for_evaluation: true
+  evaluation_model: "gpt-4o-mini"
+
+# Story Defaults
+story:
+  max_chapters_per_book: 30
+  min_chapters_per_book: 15
+  target_books_in_series: 1
+  auto_continue_to_next_book: true
+  default_tone: "epic"
+  default_pov: "third_limited"
+
+# Planner Agent
+planner:
+  max_planning_iterations: 5
+  use_snowflake_method: true
+  min_characters_per_book: 5
+  max_subplots: 4
+  outline_detail_level: "detailed"
+
+# Writer Agent
+writer:
+  chunk_size: 2000  # words per generation chunk
+  target_words_per_chapter: 3000
+  overlap_words: 200
+  style_consistency_weight: 0.8
+  include_previous_chapter_summary: true
+  max_context_tokens: 8000
+
+# Evaluator Agent
+evaluator:
+  consistency_threshold: 0.9
+  check_plot_coherence: true
+  check_character_consistency: true
+  check_world_rules: true
+  check_timeline: true
+  check_style: true
+  min_quality_score: 0.7
+
+# Editor Agent
+editor:
+  max_revision_passes: 3
+  prefer_targeted_edits: true
+  rewrite_threshold: 0.5
+  polish_enabled: true
+
+# Knowledge Management
+knowledge:
+  # Knowledge Graph
+  use_neo4j: false
+  neo4j_uri: "bolt://localhost:7687"
+  neo4j_user: "neo4j"
+  neo4j_password: ""
+  
+  # Vector Store
+  embedding_model: "all-MiniLM-L6-v2"
+  chunk_size_for_embedding: 500
+  top_k_retrieval: 5
+  
+  # Canon management
+  mark_drafts_provisional: true
+  track_fact_versions: true
+
+# Web Interface
+ui:
+  host: "127.0.0.1"
+  port: 8000
+  enable_websocket: true
+  auto_refresh_interval: 5
+
+# Human Checkpoints
+# Controls when the pipeline pauses for human review
+checkpoints:
+  # Mode options:
+  # - strict:     Pause at ALL checkpoints (max control)
+  # - standard:   Pause at key points (premise, outline, every N chapters)
+  # - minimal:    Only pause on quality failures
+  # - autonomous: No checkpoints (fully autonomous)
+  mode: "standard"
+  
+  # Pause every N chapters for batch review (in standard/strict modes)
+  chapter_batch_size: 5
+  
+  # Quality score threshold that triggers a checkpoint
+  # Chapters scoring below this will pause for review
+  quality_fail_threshold: 0.6
+  
+  # Timeout in seconds (0 = wait indefinitely)
+  timeout_seconds: 0
+  
+  # Whether to save checkpoint history
+  save_checkpoints: true
+
+# Global Settings
+data_dir: "./data"
+auto_save_interval: 300  # seconds
+log_level: "INFO"
+debug_mode: false
+
